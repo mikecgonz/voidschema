@@ -2,11 +2,8 @@ package com.persona.identity;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-/** The spec for Exercise 1. Remove @Disabled when you start, then make these pass. */
-@Disabled("Exercise 1: remove this line when you start writing Person")
 class PersonTest {
 
     @Test

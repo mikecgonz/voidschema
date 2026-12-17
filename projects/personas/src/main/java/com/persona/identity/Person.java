@@ -1,37 +1,61 @@
 package com.persona.identity;
 
-/**
- * EXERCISE 1: write this class. See projects/personas/README.md for the full spec.
- *
- * <p>The method signatures below are the contract the tests expect. Replace each
- * {@code throw} with a real implementation, add the private fields you need, then
- * remove {@code @Disabled} from PersonTest and run {@code ./gradlew test}.
- */
 public final class Person {
 
+    private final PersonId id;
+    private String displayName;
+    private boolean verified;
+    
     public Person(String displayName) {
-        throw new UnsupportedOperationException("TODO: Exercise 1");
+        this.id = PersonId.newId();
+        this.displayName = validName(displayName);
+        this.verified = false;
     }
 
     public PersonId id() {
-        throw new UnsupportedOperationException("TODO: Exercise 1");
+        return this.id;
     }
 
     public String displayName() {
-        throw new UnsupportedOperationException("TODO: Exercise 1");
+        return this.displayName;
     }
 
     public boolean isVerified() {
-        throw new UnsupportedOperationException("TODO: Exercise 1");
+        return this.verified;
     }
 
     public void markVerified() {
-        throw new UnsupportedOperationException("TODO: Exercise 1");
+        this.verified = true;
     }
 
     public void rename(String newDisplayName) {
-        throw new UnsupportedOperationException("TODO: Exercise 1");
+        this.displayName = validName(newDisplayName);
+    }
+    private static String validName(String raw) {
+        if (raw == null) {
+            throw new IllegalArgumentException("name cannot be null");
+        }
+        String trimmed = raw.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException("name cannot be blank");
+        }
+        if (trimmed.length() > 50) {
+            throw new IllegalArgumentException("name cannot be longer than 50 characters");
+        }
+        return trimmed;
+}
+@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Person person = (Person) o;
+        return id.equals(person.id);
     }
 
-    // TODO: override equals() and hashCode(). Two Person objects are equal when their ids are equal.
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }
+
+
